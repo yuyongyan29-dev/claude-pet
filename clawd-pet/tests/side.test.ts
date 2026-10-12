@@ -175,6 +175,9 @@ test('on the desktop Clawd stands on its lane and rises above it, never spilling
   const ui = await $.ui.mount({ ...BAND, surface: 'desktop', props: { ...BAND.props, bodyColumns: 160 } })
   const frame = (await ui.findAll({ type: 'Box' })).find(b => b.props.position === 'absolute' && b.children?.some((c: any) => c.type === 'Svg'))
   expect(frame?.props.alignItems).toBe('flex-end')
+  // the lane fills the line's height, so its bottom is the line's bottom, not its middle
+  const row = (await ui.findAll({ type: 'Box' })).find(b => b.children?.some((c: any) => c.type === 'Box' && c.props.position === 'relative'))
+  expect(row?.props.alignItems).toBe('stretch')
   const svg = String((frame?.children as any[]).find((c: any) => c.type === 'Svg')?.props.source)
   expect(svg).toMatch(/viewBox="0 -8 48 48"/) // the frame ends at the feet (row 39)
   await ui.unmount()

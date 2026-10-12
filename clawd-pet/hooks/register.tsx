@@ -1958,15 +1958,21 @@ export const register: Register = on => {
           </Box>
         </Box>
       )
+      // stretch: the lane spans the line's full height (its spacer alone does not hold it open on
+      // the desktop), so Clawd's feet land on the line's bottom, not its middle; the text stays centred
       const line = (
-        <Box flexDirection="row" columnGap={1} alignItems="center">
+        <Box flexDirection="row" columnGap={1} alignItems="stretch">
           {readout.length > 0 && (
-            <Box flexShrink={0}>
+            <Box flexShrink={0} alignSelf="center">
               <Text wrap="truncate">{runsOf(readout)}</Text>
             </Box>
           )}
-          {readout.length > 0 && <Text dimColor>│</Text>}
-          <Box flexShrink={0}>
+          {readout.length > 0 && (
+            <Box flexShrink={0} alignSelf="center">
+              <Text dimColor>│</Text>
+            </Box>
+          )}
+          <Box flexShrink={0} alignSelf="center">
             <Text wrap="truncate">
               <Text bold color="#d97757">{nameOf()}</Text>
               <Text dimColor> Lv.{levelNow()} </Text>
